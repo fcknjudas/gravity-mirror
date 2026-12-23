@@ -37,6 +37,18 @@ GitHub Release assets). Проект Gravity пока в альфе: делай 
 удалением) и интернет до `github.com`. Место под раздел Linux installer
 потребует отдельно — ориентир из документации Gravity 100+ ГБ.
 
+Одной командой в Терминале macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/fcknjudas/gravity-mirror/main/install.sh | sh
+```
+
+GUI-вариант (best-effort): добавь `-s -- --gui` к `| sh`. Скрипт скачает свои
+файлы в `~/gravity-mirror` (переопределяется `GRAVITY_MIRROR_DIR`), затем части
+образа и установщик с GitHub Releases, проверит SHA-256, соберёт
+`~/gravity-mirror/mirror` и запустит официальный установщик. Для повторного
+запуска или ручного контроля можно клонировать репозиторий:
+
 ```sh
 git clone https://github.com/fcknjudas/gravity-mirror.git
 cd gravity-mirror
@@ -89,30 +101,47 @@ shasum -a 256 mirror/os/gravity-44-kde-20261213T090621Z.zip
 # ожидается 059f5995...d3027d
 ```
 
+## После установки Gravity — MacDeck
+
+Gravity — только база. Когда система загрузится, создай пользователя (uid
+1000+), подключи сеть и в терминале Gravity поставь MacDeck:
+
+```sh
+git clone https://github.com/fcknjudas/macdeck.git
+cd macdeck
+sudo ./install.sh install
+```
+
+MacDeck превращает Gravity в Steam-консоль (FEX, gamescope, авто-логин в Big
+Picture): <https://github.com/fcknjudas/macdeck>. Полный порядок действий —
+в разделе [Installing Gravity Linux](https://github.com/fcknjudas/macdeck#installing-gravity-linux)
+и в [docs/GRAVITY.md](https://github.com/fcknjudas/macdeck/blob/main/docs/GRAVITY.md).
+
 ## Ограничения
 
 - Зеркалируется только **KDE-образ 20261213** и установщик **0.1.8**; GNOME,
   Sway и автообновление установщика (`latest.json`) не зеркалируются.
-- `install-macos.sh` проверен на уровне исходников установщика и логики
-  скриптов, но **не запускался на реальном M4/Mac** — это альфа-инсталлятор
-  Gravity. Если локальный запуск не сработает, официальный bootstrap остаётся
-  запасным вариантом: `curl -fsSL https://install.gravitylinux.org | sh`.
-- После установки Gravity настройка MacDeck (`fex`, `session`, gamescope)
-  описана в <https://github.com/fcknjudas/macdeck/blob/main/docs/GRAVITY.md>.
+- `install-macos.sh` и `install.sh` проверены на уровне исходников установщика
+  и логики скриптов, но **не запускались на реальном M4/Mac** — это
+  альфа-инсталлятор Gravity. Если локальный запуск не сработает, официальный
+  bootstrap остаётся запасным вариантом:
+  `curl -fsSL https://install.gravitylinux.org | sh`.
 
 ## English (short)
 
 Unofficial read-only mirror of the official Gravity Linux 44 KDE (20261213)
 image split into 4 GitHub Release parts, plus Gravity Installer 0.1.8, catalog
-and stage1. On Apple Silicon macOS:
+and stage1. On Apple Silicon macOS, one command:
 
 ```sh
-git clone https://github.com/fcknjudas/gravity-mirror.git
-cd gravity-mirror
-./scripts/install-macos.sh
+curl -fsSL https://raw.githubusercontent.com/fcknjudas/gravity-mirror/main/install.sh | sh
 ```
 
-It verifies all SHA-256 hashes, assembles the image, and runs the official
-installer with `--catalog`/`--repository` pointing at the local mirror instead
-of `cdn.gravitylinux.org`. See `NOTICE.md` for upstream attribution and
-licenses. Not affiliated with Gravity Linux; alpha software, back up first.
+It downloads the scripts to `~/gravity-mirror`, verifies all SHA-256 hashes,
+assembles the image, and runs the official installer with
+`--catalog`/`--repository` pointing at the local mirror instead of
+`cdn.gravitylinux.org`. Manual clone: `git clone
+https://github.com/fcknjudas/gravity-mirror.git && cd gravity-mirror &&
+./scripts/install-macos.sh`. After Gravity boots, install MacDeck:
+<https://github.com/fcknjudas/macdeck>. See `NOTICE.md` for upstream attribution
+and licenses. Not affiliated with Gravity Linux; alpha software, back up first.

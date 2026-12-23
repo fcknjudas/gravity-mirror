@@ -73,8 +73,9 @@ fetch_asset() {
     attempt=1
     while [ "$attempt" -le 3 ]; do
         echo "fetch   $asset (attempt $attempt)"
+        if [ -t 2 ]; then progress=--progress-bar; else progress=--no-progress-meter; fi
         if curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 --speed-time 90 --speed-limit 1024 \
-                --progress-bar -C - -o "$dest.tmp" "$BASE/$asset" && [ "$(sha256 "$dest.tmp")" = "$expected" ]; then
+                "$progress" -C - -o "$dest.tmp" "$BASE/$asset" && [ "$(sha256 "$dest.tmp")" = "$expected" ]; then
             mv -f "$dest.tmp" "$dest"
             echo "verified $asset"
             return 0
