@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "upstream": "https://gravitylinux.org/",
+  "mirror": "https://github.com/fcknjudas/gravity-mirror",
+  "release": "https://github.com/fcknjudas/gravity-mirror/releases/tag/gravity-44-kde-20261213",
+  "retrieved_utc": "2026-12-23T06:39:00Z",
+  "image": {
+    "name": "gravity-44-kde-20261213T090621Z.zip",
+    "upstream_url": "https://cdn.gravitylinux.org/os/gravity-44-kde-20261213T090621Z.zip",
+    "size": 6061144823,
+    "sha256": "059f599573799ff8c7464bdd83b73cf380557503774fc645f23cf6a406d3027d",
+    "parts": [
+      {
+        "name": "gravity-44-kde-20261213T090621Z.zip.part-00",
+        "size": 1887436800,
+        "sha256": "87422e089e595c57b112c8c27593d20e0d77f61dc1506db374d0c86abd2ca144"
+      },
+      {
+        "name": "gravity-44-kde-20261213T090621Z.zip.part-01",
+        "size": 1887436800,
+        "sha256": "aece7eac9748f818ef040da329093196da4c328d3de801c890fcc29f3429f46c"
+      },
+      {
+        "name": "gravity-44-kde-20261213T090621Z.zip.part-02",
+        "size": 1887436800,
+        "sha256": "73ac719796b325bd3e1ed906230a7668aa4bf847d7ba92db4dbc3315039849c7"
+      },
+      {
+        "name": "gravity-44-kde-20261213T090621Z.zip.part-03",
+        "size": 398834423,
+        "sha256": "d1a4f95ca8e60c5136fb9323a7177c9bfb9c488611fbb77d4429a9f981eeebc3"
+      }
+    ]
+  },
+  "installer": {
+    "version": "0.1.8",
+    "source": "https://github.com/GravityLinux/installer",
+    "license": "GPL-2.0-only",
+    "assets": {
+      "installer-0.1.8.tar.gz": {
+        "size": 2098975,
+        "sha256": "696571c2b3202ab184c36c2be481c717764239d3d2568b6c313ccf005aeba017"
+      },
+      "installer-0.1.8.tar.gz.sha256": {
+        "size": 89,
+        "sha256": "91824923d338f7de346bd3badd96b31b64944751b982f3add6d568b8205267ae"
+      },
+      "latest": {
+        "size": 6,
+        "sha256": "76f81f64ece28d0bcfe39dd35f6d14f3c87fe000b77aee11561e18d1919f607e"
+      },
+      "installer_data.json": {
+        "size": 4666,
+        "sha256": "15c14c85ef332c6cf800d99aa535e21e1db5703bbf8d2436c6dfa2bfd3517100"
+      }
+    }
+  },
+  "boot": {
+    "stage1": "m1n1.bin",
+    "assets": {
+      "m1n1.bin": {
+        "size": 1638400,
+        "sha256": "d3ad61ff03458cabd1928d1b249a3abefcedd888514c63b109f0aee47efd9cc9"
+      },
+      "m1n1.bin.sha256": {
+        "size": 75,
+        "sha256": "5e6c28a8526f0f987e80a905c4e1b5413cbe3a6a6e07d6199f2a822e5ece750e"
+      }
+    }
+  },
+  "notes": [
+    "Artifacts are unmodified upstream files; only the image ZIP is split into 4 byte-range parts.",
+    "Installer update metadata (latest.json) and other images (GNOME, Sway) are not mirrored."
+  ]
+}
